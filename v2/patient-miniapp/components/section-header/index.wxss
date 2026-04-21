@@ -1,0 +1,22 @@
+.header {
+  margin-bottom: 14rpx;
+}
+
+.title {
+  color: var(--text);
+  font-size: 30rpx;
+  font-weight: 700;
+  letter-spacing: 0.5rpx;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 24rpx;
+  margin-top: 6rpx;
+}
+
+.action {
+  color: var(--primary);
+  font-size: 24rpx;
+  padding: 8rpx 0;
+}

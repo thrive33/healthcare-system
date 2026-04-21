@@ -1,0 +1,13 @@
+{
+    "name": "ui-ux-pro-max",
+    "version": "1.0.0",
+    "description": "UI/UX 设计优化技能，支持前端页面美化、布局重构、响应式优化",
+    "author": "ui-ux-pro-max",
+    "skills": [
+      "ui_ux_optimize",
+      "page_layout_refactor",
+      "mobile_scroll_fix",
+      "design_system_apply"
+    ],
+    "entry": "scripts/main.js"
+  }

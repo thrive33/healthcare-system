@@ -1,0 +1,65 @@
+<view class="container page-shell">
+	<view class="card card-hero followup-hero">
+		<view class="row-between">
+			<view>
+				<text class="followup-title">风险随访中心</text>
+				<text class="followup-subtitle">沿用医生端同一套慢病风险模型</text>
+			</view>
+			<view class="pill pill-calm">联邦同步</view>
+		</view>
+		<text class="followup-note">先完成风险输入，再生成个性化随访问卷与复诊建议。</text>
+	</view>
+
+	<view class="section-block card card-soft">
+		<view class="row-between">
+			<text class="section-title">风险评估输入</text>
+			<text class="muted">轻量说明与状态提示</text>
+		</view>
+		<view class="field-grid">
+			<view class="field field-soft">
+				<text class="field-label">慢病类型</text>
+				<input class="input input-soft" value="{{condition}}" data-key="condition" bindinput="onInput" />
+			</view>
+			<view class="field field-soft">
+				<text class="field-label">血压（收缩压/舒张压）</text>
+				<input class="input input-soft" value="{{bloodPressure}}" data-key="bloodPressure" bindinput="onInput" placeholder="例如 138/88" />
+			</view>
+			<view class="field field-soft">
+				<text class="field-label">血糖（mmol/L）</text>
+				<input class="input input-soft" value="{{glucose}}" data-key="glucose" bindinput="onInput" />
+			</view>
+		</view>
+		<view class="action-row">
+			<view class="btn-primary action-btn" bindtap="onPredictRisk">{{loadingRisk ? '评估中...' : '联邦风险评估'}}</view>
+			<view class="btn-secondary action-btn" bindtap="onReset">重置</view>
+		</view>
+	</view>
+
+	<view class="section-block card card-soft" wx:if="{{riskResult}}">
+		<view class="row-between">
+			<text class="section-title">风险结果</text>
+			<text class="pill {{riskResult.risk_level === '高风险' ? 'pill-danger' : (riskResult.risk_level === '中风险' ? 'pill-warn' : 'pill-calm')}}">{{riskResult.risk_level}}</text>
+		</view>
+		<view class="risk-hero">
+			<view class="risk-score">{{riskResult.score}}</view>
+			<view class="risk-copy">
+				<text class="muted">用于随访频率与重点提醒</text>
+				<text class="risk-desc">{{riskResult.recommendation}}</text>
+			</view>
+		</view>
+	</view>
+
+	<view class="section-block card card-soft">
+		<view class="row-between">
+			<text class="section-title">随访问卷</text>
+			<text class="muted">自动生成可直接给医生参考</text>
+		</view>
+		<view class="btn-secondary questionnaire-btn" bindtap="onGenerateFollowup">{{loadingFollowup ? '生成中...' : '生成随访问卷'}}</view>
+		<view wx:if="{{questionnaire}}" class="questionnaire questionnaire-light">
+			<text>{{questionnaire}}</text>
+		</view>
+		<view wx:else>
+			<empty-state title="暂无随访问卷" desc="先完成风险评估，系统会生成更贴合的复诊问题"></empty-state>
+		</view>
+	</view>
+</view>

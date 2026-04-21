@@ -1,0 +1,43 @@
+.tip {
+  font-size: 25rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.task-list {
+  margin-top: 14rpx;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx 0;
+}
+
+.task-item + .task-item {
+  border-top: 1rpx solid rgba(119, 170, 197, 0.25);
+}
+
+.checkbox {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(140, 188, 212, 0.62);
+}
+
+.checkbox.done {
+  background: linear-gradient(135deg, var(--primary), #53e4f3);
+  border-color: transparent;
+}
+
+.task-text {
+  font-size: 28rpx;
+  color: var(--text);
+  flex: 1;
+}
+
+.done-text {
+  color: #7fa3b6;
+  text-decoration: line-through;
+}

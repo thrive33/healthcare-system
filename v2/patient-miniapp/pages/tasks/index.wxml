@@ -1,0 +1,27 @@
+<view class="container">
+  <view class="wellness-strip">
+    <text class="tip">把今天的小目标完成，就是在为未来的自己储备健康资产。</text>
+  </view>
+
+  <view class="page-gap"></view>
+  <block wx:for="{{taskGroups}}" wx:key="title" wx:for-index="gid">
+    <view class="card">
+      <view class="row-between">
+        <text class="section-title">{{item.title}}</text>
+        <status-tag status="{{item.status}}"></status-tag>
+      </view>
+      <view class="task-list">
+        <block wx:for="{{item.items}}" wx:key="id" wx:for-item="task">
+          <view class="task-item" data-gid="{{gid}}" data-tid="{{task.id}}" bindtap="toggleTask">
+            <view class="checkbox {{task.done ? 'done' : ''}}"></view>
+            <text class="task-text {{task.done ? 'done-text' : ''}}">{{task.text}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+  </block>
+
+  <view wx:if="{{taskGroups.length === 0}}">
+    <empty-state title="今天没有任务" desc="你可以在首页添加新的健康计划"></empty-state>
+  </view>
+</view>

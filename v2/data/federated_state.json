@@ -1,0 +1,876 @@
+{
+  "model_dim": 6,
+  "global_weights": [
+    0.7666156428648232,
+    0.8342217854384435,
+    0.835386977383674,
+    0.9283394072218966,
+    0.9568813729735302,
+    1.0057726449894073
+  ],
+  "consents": {
+    "P001": {
+      "patient_id": "P001",
+      "granted": true,
+      "scope": "risk_prediction",
+      "updated_at": 1776773049.776651
+    },
+    "P002": {
+      "patient_id": "P002",
+      "granted": true,
+      "scope": "risk_prediction",
+      "updated_at": 1773480323.8393726
+    },
+    "P003": {
+      "patient_id": "P003",
+      "granted": true,
+      "scope": "risk_prediction",
+      "updated_at": 1773480323.8400495
+    }
+  },
+  "registered_clients": {
+    "clinic_a": {
+      "client_id": "clinic_a",
+      "org_name": "A社区卫生服务中心",
+      "role": "clinic_node",
+      "status": "active",
+      "registered_at": 1773480323.8363638,
+      "last_seen_at": 1776772578.0062554
+    },
+    "clinic_b": {
+      "client_id": "clinic_b",
+      "org_name": "B街道卫生院",
+      "role": "clinic_node",
+      "status": "active",
+      "registered_at": 1773480323.8371394,
+      "last_seen_at": 1773484613.388489
+    },
+    "clinic_c": {
+      "client_id": "clinic_c",
+      "org_name": "C乡镇卫生院",
+      "role": "clinic_node",
+      "status": "active",
+      "registered_at": 1773480323.8380904,
+      "last_seen_at": 1773480323.8443282
+    },
+    "clinic_x": {
+      "client_id": "clinic_x",
+      "org_name": "X卫生院",
+      "role": "clinic_node",
+      "status": "active",
+      "registered_at": 1773480770.6107016,
+      "last_seen_at": 1773480770.6107018
+    },
+    "clinic_debug_1": {
+      "client_id": "clinic_debug_1",
+      "org_name": "?????",
+      "role": "clinic_node",
+      "status": "active",
+      "registered_at": 1773484055.4661467,
+      "last_seen_at": 1773484075.962466
+    },
+    "111": {
+      "client_id": "111",
+      "org_name": "hhh",
+      "role": "clinic_node",
+      "status": "active",
+      "registered_at": 1773484589.1274781,
+      "last_seen_at": 1773484589.1274781
+    }
+  },
+  "active_round": {
+    "round_id": "round-ef1c4efd",
+    "status": "running",
+    "selected_clients": [
+      "clinic_a"
+    ],
+    "min_updates": 2,
+    "received_updates": 1,
+    "noise_multiplier": 0.8,
+    "clip_norm": 1.0,
+    "started_at": 1773484640.972991,
+    "finished_at": null
+  },
+  "audit_logs": [
+    {
+      "id": "ad2693f32bb04a929cee7652e43026df",
+      "event": "client_registered",
+      "detail": {
+        "client_id": "clinic_a",
+        "org_name": "A社区卫生服务中心",
+        "role": "clinic_node",
+        "status": "active"
+      },
+      "actor": {
+        "role": "org_admin",
+        "id": "clinic_a"
+      },
+      "timestamp": 1773480323.836381
+    },
+    {
+      "id": "b577cbd2eece4028a0e7c45287235498",
+      "event": "client_registered",
+      "detail": {
+        "client_id": "clinic_b",
+        "org_name": "B街道卫生院",
+        "role": "clinic_node",
+        "status": "active"
+      },
+      "actor": {
+        "role": "org_admin",
+        "id": "clinic_b"
+      },
+      "timestamp": 1773480323.8371558
+    },
+    {
+      "id": "1f3f4ee07da04f84bee3510a41836c64",
+      "event": "client_registered",
+      "detail": {
+        "client_id": "clinic_c",
+        "org_name": "C乡镇卫生院",
+        "role": "clinic_node",
+        "status": "active"
+      },
+      "actor": {
+        "role": "org_admin",
+        "id": "clinic_c"
+      },
+      "timestamp": 1773480323.8381066
+    },
+    {
+      "id": "61602366204642148a2854e2784ac873",
+      "event": "consent_granted",
+      "detail": {
+        "patient_id": "P001",
+        "scope": "risk_prediction",
+        "before": {
+          "granted": false,
+          "scope": "none"
+        },
+        "after": {
+          "granted": true,
+          "scope": "risk_prediction"
+        },
+        "source": "patient_app",
+        "note": "患者授权参与联邦学习"
+      },
+      "actor": {
+        "role": "patient",
+        "id": "P001"
+      },
+      "timestamp": 1773480323.8386922
+    },
+    {
+      "id": "169a277c2b21411eab03c4add9ac2b8d",
+      "event": "consent_granted",
+      "detail": {
+        "patient_id": "P002",
+        "scope": "risk_prediction",
+        "before": {
+          "granted": false,
+          "scope": "none"
+        },
+        "after": {
+          "granted": true,
+          "scope": "risk_prediction"
+        },
+        "source": "patient_app",
+        "note": "患者授权参与联邦学习"
+      },
+      "actor": {
+        "role": "patient",
+        "id": "P002"
+      },
+      "timestamp": 1773480323.8393846
+    },
+    {
+      "id": "d4150e797da54f0bb39e55c1f9001cbd",
+      "event": "consent_granted",
+      "detail": {
+        "patient_id": "P003",
+        "scope": "risk_prediction",
+        "before": {
+          "granted": false,
+          "scope": "none"
+        },
+        "after": {
+          "granted": true,
+          "scope": "risk_prediction"
+        },
+        "source": "patient_app",
+        "note": "患者授权参与联邦学习"
+      },
+      "actor": {
+        "role": "patient",
+        "id": "P003"
+      },
+      "timestamp": 1773480323.840058
+    },
+    {
+      "id": "caf9e216f8ab45aca68ae8d2b8bf6f1d",
+      "event": "round_started",
+      "detail": {
+        "round_id": "round-ba15ef5c",
+        "selected_clients": [
+          "clinic_a",
+          "clinic_b",
+          "clinic_c"
+        ],
+        "min_updates": 3,
+        "noise_multiplier": 0.5,
+        "clip_norm": 1.0
+      },
+      "actor": {
+        "role": "org_admin",
+        "id": "federated_demo"
+      },
+      "timestamp": 1773480323.8406446
+    },
+    {
+      "id": "794cd8ae4f914e04a0c6e9440e97c072",
+      "event": "client_update_received",
+      "detail": {
+        "round_id": "round-ba15ef5c",
+        "client_id": "clinic_a",
+        "received_updates": 1,
+        "min_updates": 3
+      },
+      "actor": {
+        "role": "clinic_node",
+        "id": "clinic_a"
+      },
+      "timestamp": 1773480323.8421907
+    },
+    {
+      "id": "9e9fdcf3525549bb934e48e69b86c8d1",
+      "event": "client_update_received",
+      "detail": {
+        "round_id": "round-ba15ef5c",
+        "client_id": "clinic_b",
+        "received_updates": 2,
+        "min_updates": 3
+      },
+      "actor": {
+        "role": "clinic_node",
+        "id": "clinic_b"
+      },
+      "timestamp": 1773480323.8433917
+    },
+    {
+      "id": "2867faf2de1a46ba9a114d641e082c8c",
+      "event": "round_aggregated",
+      "detail": {
+        "round_id": "round-ba15ef5c",
+        "num_clients": 3,
+        "noise_std": 0.0011111111111111111,
+        "global_weight_norm": 0.8791038212175124
+      },
+      "actor": {
+        "role": "aggregator",
+        "id": "federated_engine"
+      },
+      "timestamp": 1773480323.8445141
+    },
+    {
+      "id": "e5d4028e0a374c84ac82c4b61286c035",
+      "event": "client_update_received",
+      "detail": {
+        "round_id": "round-ba15ef5c",
+        "client_id": "clinic_c",
+        "received_updates": 3,
+        "min_updates": 3
+      },
+      "actor": {
+        "role": "clinic_node",
+        "id": "clinic_c"
+      },
+      "timestamp": 1773480323.8451712
+    },
+    {
+      "id": "37354df7e64d4b12808d5ac2a14ba500",
+      "event": "client_registered",
+      "detail": {
+        "client_id": "clinic_x",
+        "org_name": "X卫生院",
+        "role": "clinic_node",
+        "status": "active"
+      },
+      "actor": {
+        "role": "org_admin",
+        "id": "clinic_x"
+      },
+      "timestamp": 1773480770.610707
+    },
+    {
+      "id": "406f336b555a40f69f58cd87a79fe7ac",
+      "event": "client_registered",
+      "detail": {
+        "client_id": "clinic_debug_1",
+        "org_name": "?????",
+        "role": "clinic_node",
+        "status": "active"
+      },
+      "actor": {
+        "role": "org_admin",
+        "id": "clinic_debug_1"
+      },
+      "timestamp": 1773484055.4661467
+    },
+    {
+      "id": "8af3c160507b406682578e790d4d61ff",
+      "event": "round_started",
+      "detail": {
+        "round_id": "round-9bedfd1f",
+        "selected_clients": [
+          "clinic_debug_1"
+        ],
+        "min_updates": 1,
+        "noise_multiplier": 0.8,
+        "clip_norm": 1.0
+      },
+      "actor": {
+        "role": "org_admin",
+        "id": "doctor-console"
+      },
+      "timestamp": 1773484075.9573982
+    },
+    {
+      "id": "33978a11dcd8407f9417ac60428cb366",
+      "event": "round_aggregated",
+      "detail": {
+        "round_id": "round-9bedfd1f",
+        "num_clients": 1,
+        "noise_std": 0.006666666666666667,
+        "global_weight_norm": 1.268531037661259
+      },
+      "actor": {
+        "role": "aggregator",
+        "id": "federated_engine"
+      },
+      "timestamp": 1773484075.971506
+    },
+    {
+      "id": "c809f84039324c07954e630a7c7ca114",
+      "event": "client_update_received",
+      "detail": {
+        "round_id": "round-9bedfd1f",
+        "client_id": "clinic_debug_1",
+        "received_updates": 1,
+        "min_updates": 1
+      },
+      "actor": {
+        "role": "clinic_node",
+        "id": "clinic_debug_1"
+      },
+      "timestamp": 1773484075.973976
+    },
+    {
+      "id": "b52448ff5e8a4178b1f89d860a171291",
+      "event": "round_started",
+      "detail": {
+        "round_id": "round-7ecb779a",
+        "selected_clients": [
+          "clinic_a",
+          "clinic_b"
+        ],
+        "min_updates": 2,
+        "noise_multiplier": 0.8,
+        "clip_norm": 1.0
+      },
+      "actor": {
+        "role": "org_admin",
+        "id": "doctor-console"
+      },
+      "timestamp": 1773484346.4665546
+    },
+    {
+      "id": "bc0a223408f444589deb3afd2583c67b",
+      "event": "client_update_received",
+      "detail": {
+        "round_id": "round-7ecb779a",
+        "client_id": "clinic_a",
+        "received_updates": 1,
+        "min_updates": 2
+      },
+      "actor": {
+        "role": "clinic_node",
+        "id": "clinic_a"
+      },
+      "timestamp": 1773484367.8413773
+    },
+    {
+      "id": "8b8225708d9f4dc083ca66dd2662b0a1",
+      "event": "client_update_received",
+      "detail": {
+        "round_id": "round-7ecb779a",
+        "client_id": "clinic_a",
+        "received_updates": 1,
+        "min_updates": 2
+      },
+      "actor": {
+        "role": "clinic_node",
+        "id": "clinic_a"
+      },
+      "timestamp": 1773484369.7134175
+    },
+    {
+      "id": "95be37b3caf449b09dbefda146ed85ad",
+      "event": "client_update_received",
+      "detail": {
+        "round_id": "round-7ecb779a",
+        "client_id": "clinic_a",
+        "received_updates": 1,
+        "min_updates": 2
+      },
+      "actor": {
+        "role": "clinic_node",
+        "id": "clinic_a"
+      },
+      "timestamp": 1773484552.3430204
+    },
+    {
+      "id": "ae0d4e3e15d642928f3ef427d9f4f303",
+      "event": "client_update_received",
+      "detail": {
+        "round_id": "round-7ecb779a",
+        "client_id": "clinic_a",
+        "received_updates": 1,
+        "min_updates": 2
+      },
+      "actor": {
+        "role": "clinic_node",
+        "id": "clinic_a"
+      },
+      "timestamp": 1773484553.043723
+    },
+    {
+      "id": "6695d619160c4e518537f8efda568ba3",
+      "event": "client_registered",
+      "detail": {
+        "client_id": "111",
+        "org_name": "hhh",
+        "role": "clinic_node",
+        "status": "active"
+      },
+      "actor": {
+        "role": "org_admin",
+        "id": "111"
+      },
+      "timestamp": 1773484589.1274781
+    },
+    {
+      "id": "331f7a0709ed49abb2bff3680cb1ff95",
+      "event": "round_aggregated",
+      "detail": {
+        "round_id": "round-7ecb779a",
+        "num_clients": 2,
+        "noise_std": 0.0033333333333333335,
+        "global_weight_norm": 2.1841500780672516
+      },
+      "actor": {
+        "role": "aggregator",
+        "id": "federated_engine"
+      },
+      "timestamp": 1773484613.3900473
+    },
+    {
+      "id": "a36fd7510a2b4f14a85c0e589d7af326",
+      "event": "client_update_received",
+      "detail": {
+        "round_id": "round-7ecb779a",
+        "client_id": "clinic_b",
+        "received_updates": 2,
+        "min_updates": 2
+      },
+      "actor": {
+        "role": "clinic_node",
+        "id": "clinic_b"
+      },
+      "timestamp": 1773484613.3915758
+    },
+    {
+      "id": "c42eaad33aa04744aeb751cf652942a9",
+      "event": "round_started",
+      "detail": {
+        "round_id": "round-ef1c4efd",
+        "selected_clients": [
+          "clinic_a"
+        ],
+        "min_updates": 2,
+        "noise_multiplier": 0.8,
+        "clip_norm": 1.0
+      },
+      "actor": {
+        "role": "org_admin",
+        "id": "doctor-console"
+      },
+      "timestamp": 1773484640.972991
+    },
+    {
+      "id": "42cbac990aaa49b8a6970867278db8ed",
+      "event": "client_update_received",
+      "detail": {
+        "round_id": "round-ef1c4efd",
+        "client_id": "clinic_a",
+        "received_updates": 1,
+        "min_updates": 2
+      },
+      "actor": {
+        "role": "clinic_node",
+        "id": "clinic_a"
+      },
+      "timestamp": 1773484650.3607335
+    },
+    {
+      "id": "696b3578544d40fd88bf25db5b6beb77",
+      "event": "risk_predicted",
+      "detail": {
+        "patient_id": "P001",
+        "score": 0.9387865201437997,
+        "level": "high",
+        "source": "federated_global"
+      },
+      "actor": {
+        "role": "doctor",
+        "id": "P001"
+      },
+      "timestamp": 1773890172.0939472
+    },
+    {
+      "id": "2cccdc501b3942099300fad8fd38d0ce",
+      "event": "risk_predicted",
+      "detail": {
+        "patient_id": "P001",
+        "score": 0.9387865201437997,
+        "level": "high",
+        "source": "federated_global"
+      },
+      "actor": {
+        "role": "doctor",
+        "id": "P001"
+      },
+      "timestamp": 1773890176.7505074
+    },
+    {
+      "id": "798b5e93d6f148208c2efbe5bdf3a06c",
+      "event": "risk_predicted",
+      "detail": {
+        "patient_id": "P001",
+        "score": 0.9387865201437997,
+        "level": "high",
+        "source": "federated_global"
+      },
+      "actor": {
+        "role": "doctor",
+        "id": "P001"
+      },
+      "timestamp": 1773890176.7866352
+    },
+    {
+      "id": "d22ec1cfdc544478949f8b420056249f",
+      "event": "client_update_received",
+      "detail": {
+        "round_id": "round-ef1c4efd",
+        "client_id": "clinic_a",
+        "received_updates": 1,
+        "min_updates": 2
+      },
+      "actor": {
+        "role": "clinic_node",
+        "id": "clinic_a"
+      },
+      "timestamp": 1773890269.146251
+    },
+    {
+      "id": "9923d2f6fdef48f7832c3043b3ce2b8d",
+      "event": "consent_granted",
+      "detail": {
+        "patient_id": "P001",
+        "scope": "risk_prediction",
+        "before": {
+          "granted": true,
+          "scope": "risk_prediction"
+        },
+        "after": {
+          "granted": true,
+          "scope": "risk_prediction"
+        },
+        "source": "patient_app",
+        "note": "患者授权参与联邦学习"
+      },
+      "actor": {
+        "role": "patient",
+        "id": "P001"
+      },
+      "timestamp": 1773890467.7951982
+    },
+    {
+      "id": "78999977437045439e5ea8e6d456691d",
+      "event": "consent_revoked",
+      "detail": {
+        "patient_id": "P001",
+        "before": {
+          "granted": true,
+          "scope": "risk_prediction"
+        },
+        "after": {
+          "granted": false,
+          "scope": "revoked"
+        },
+        "source": "patient_app",
+        "note": "患者撤回联邦学习授权"
+      },
+      "actor": {
+        "role": "patient",
+        "id": "P001"
+      },
+      "timestamp": 1773890470.3260918
+    },
+    {
+      "id": "96c31ee19b8e45719ce971ebd369c983",
+      "event": "risk_predicted",
+      "detail": {
+        "patient_id": "P001",
+        "score": 0.8542797125960674,
+        "level": "high",
+        "source": "federated_global"
+      },
+      "actor": {
+        "role": "doctor",
+        "id": "P001"
+      },
+      "timestamp": 1776772353.8543935
+    },
+    {
+      "id": "bbc588fd41d14e29b139e2fe22098b86",
+      "event": "risk_predicted",
+      "detail": {
+        "patient_id": "P001",
+        "score": 0.8542797125960674,
+        "level": "high",
+        "source": "federated_global"
+      },
+      "actor": {
+        "role": "doctor",
+        "id": "P001"
+      },
+      "timestamp": 1776772362.172416
+    },
+    {
+      "id": "016567358d2e4ae3a7ad0a2fe2f1b8cb",
+      "event": "client_update_received",
+      "detail": {
+        "round_id": "round-ef1c4efd",
+        "client_id": "clinic_a",
+        "received_updates": 1,
+        "min_updates": 2
+      },
+      "actor": {
+        "role": "clinic_node",
+        "id": "clinic_a"
+      },
+      "timestamp": 1776772578.0062554
+    },
+    {
+      "id": "29071cc8839b4b51924eef52ffc61fdd",
+      "event": "consent_granted",
+      "detail": {
+        "patient_id": "P001",
+        "scope": "risk_prediction",
+        "before": {
+          "granted": false,
+          "scope": "revoked"
+        },
+        "after": {
+          "granted": true,
+          "scope": "risk_prediction"
+        },
+        "source": "patient_app",
+        "note": "患者授权参与联邦学习"
+      },
+      "actor": {
+        "role": "patient",
+        "id": "P001"
+      },
+      "timestamp": 1776772813.0911396
+    },
+    {
+      "id": "e32874a916cb465f8e7835bb50a579bc",
+      "event": "consent_revoked",
+      "detail": {
+        "patient_id": "P001",
+        "before": {
+          "granted": true,
+          "scope": "risk_prediction"
+        },
+        "after": {
+          "granted": false,
+          "scope": "revoked"
+        },
+        "source": "patient_app",
+        "note": "患者撤回联邦学习授权"
+      },
+      "actor": {
+        "role": "patient",
+        "id": "P001"
+      },
+      "timestamp": 1776773046.4524362
+    },
+    {
+      "id": "2a51ec3b9d4945aa960216014f9db313",
+      "event": "consent_revoked",
+      "detail": {
+        "patient_id": "P001",
+        "before": {
+          "granted": false,
+          "scope": "revoked"
+        },
+        "after": {
+          "granted": false,
+          "scope": "revoked"
+        },
+        "source": "patient_app",
+        "note": "患者撤回联邦学习授权"
+      },
+      "actor": {
+        "role": "patient",
+        "id": "P001"
+      },
+      "timestamp": 1776773047.4356515
+    },
+    {
+      "id": "73c48f8b8dee4d91ba118fd8a51f3a28",
+      "event": "consent_revoked",
+      "detail": {
+        "patient_id": "P001",
+        "before": {
+          "granted": false,
+          "scope": "revoked"
+        },
+        "after": {
+          "granted": false,
+          "scope": "revoked"
+        },
+        "source": "patient_app",
+        "note": "患者撤回联邦学习授权"
+      },
+      "actor": {
+        "role": "patient",
+        "id": "P001"
+      },
+      "timestamp": 1776773048.0675507
+    },
+    {
+      "id": "e8dd312b0ed44bbf87b06534c06b8ef3",
+      "event": "consent_revoked",
+      "detail": {
+        "patient_id": "P001",
+        "before": {
+          "granted": false,
+          "scope": "revoked"
+        },
+        "after": {
+          "granted": false,
+          "scope": "revoked"
+        },
+        "source": "patient_app",
+        "note": "患者撤回联邦学习授权"
+      },
+      "actor": {
+        "role": "patient",
+        "id": "P001"
+      },
+      "timestamp": 1776773048.5710843
+    },
+    {
+      "id": "45c6944572e54099a6333fd08e6cc0e9",
+      "event": "consent_revoked",
+      "detail": {
+        "patient_id": "P001",
+        "before": {
+          "granted": false,
+          "scope": "revoked"
+        },
+        "after": {
+          "granted": false,
+          "scope": "revoked"
+        },
+        "source": "patient_app",
+        "note": "患者撤回联邦学习授权"
+      },
+      "actor": {
+        "role": "patient",
+        "id": "P001"
+      },
+      "timestamp": 1776773048.7674227
+    },
+    {
+      "id": "3ddd6c31d5014f9497389e552982153a",
+      "event": "consent_revoked",
+      "detail": {
+        "patient_id": "P001",
+        "before": {
+          "granted": false,
+          "scope": "revoked"
+        },
+        "after": {
+          "granted": false,
+          "scope": "revoked"
+        },
+        "source": "patient_app",
+        "note": "患者撤回联邦学习授权"
+      },
+      "actor": {
+        "role": "patient",
+        "id": "P001"
+      },
+      "timestamp": 1776773048.9787598
+    },
+    {
+      "id": "d95e6427afe3476da8cbc9a3848993b9",
+      "event": "consent_revoked",
+      "detail": {
+        "patient_id": "P001",
+        "before": {
+          "granted": false,
+          "scope": "revoked"
+        },
+        "after": {
+          "granted": false,
+          "scope": "revoked"
+        },
+        "source": "patient_app",
+        "note": "患者撤回联邦学习授权"
+      },
+      "actor": {
+        "role": "patient",
+        "id": "P001"
+      },
+      "timestamp": 1776773049.1773312
+    },
+    {
+      "id": "ea185125e94d449c8e6aecb476e4e96a",
+      "event": "consent_granted",
+      "detail": {
+        "patient_id": "P001",
+        "scope": "risk_prediction",
+        "before": {
+          "granted": false,
+          "scope": "revoked"
+        },
+        "after": {
+          "granted": true,
+          "scope": "risk_prediction"
+        },
+        "source": "patient_app",
+        "note": "患者授权参与联邦学习"
+      },
+      "actor": {
+        "role": "patient",
+        "id": "P001"
+      },
+      "timestamp": 1776773049.776651
+    }
+  ],
+  "saved_at": 1776773049.77823
+}

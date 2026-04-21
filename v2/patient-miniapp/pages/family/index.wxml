@@ -1,0 +1,35 @@
+<view class="container">
+  <view class="card">
+    <section-header title="家庭成员" subtitle="家人健康一起看，照护更省心"></section-header>
+    <view class="member-wrap">
+      <block wx:for="{{members}}" wx:key="id">
+        <view class="member-item" data-id="{{item.id}}" bindtap="pickMember">
+          <view>
+            <text class="member-name">{{item.name}}</text>
+            <text class="member-relation">{{item.relation}}</text>
+          </view>
+          <status-tag status="{{item.status}}"></status-tag>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="page-gap"></view>
+  <view class="card" wx:if="{{members.length}}">
+    <section-header title="成员详情" subtitle="{{selectedId}}"></section-header>
+    <view wx:for="{{members}}" wx:key="id" wx:if="{{item.id === selectedId}}">
+      <view class="tags">
+        <block wx:for="{{item.tags}}" wx:key="*this">
+          <text class="tag">{{item}}</text>
+        </block>
+      </view>
+      <view class="wellness-strip" style="margin-top: 14rpx;">
+        <text class="muted">建议：每周至少同步 2 次家庭健康数据，并保持用药提醒开启。</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!members.length}}">
+    <empty-state title="还没有家庭成员" desc="添加后可共享提醒与风险提示"></empty-state>
+  </view>
+</view>

@@ -1,0 +1,53 @@
+<view class="container page-shell auth-page">
+  <view class="auth-welcome">
+    <text class="welcome-kicker">欢迎回来</text>
+    <text class="welcome-title">您的健康记录已为您准备好</text>
+    <text class="welcome-desc">今天也一起安心管理健康，查看档案、随访提醒与授权状态。</text>
+  </view>
+
+  <view class="card card-hero auth-panel">
+    <view class="brand-block">
+      <view class="brand-mark">❤</view>
+      <view>
+        <text class="brand-name">健康档案助手</text>
+        <text class="brand-desc">患者端 · 与医生端协同管理慢病全流程</text>
+      </view>
+    </view>
+
+    <view class="section-divider"></view>
+
+    <view class="form-head">
+      <text class="section-title">安心登录</text>
+      <text class="muted">使用患者账号进入个人健康中心</text>
+    </view>
+
+    <view class="field auth-field">
+      <text class="field-label">患者ID</text>
+      <view class="input-shell">
+        <text class="input-icon">👤</text>
+        <input class="input auth-input" value="{{patientId}}" bindinput="onPatientInput" placeholder="请输入您的患者编号" />
+      </view>
+    </view>
+
+    <view class="field auth-field">
+      <text class="field-label">密码</text>
+      <view class="input-shell">
+        <text class="input-icon">🔒</text>
+        <input class="input auth-input" value="{{password}}" password bindinput="onPasswordInput" placeholder="请输入登录密码" />
+      </view>
+    </view>
+
+    <view class="login-tip">您的健康数据将受到安全保护，仅用于健康档案与服务管理。</view>
+
+    <view class="btn-primary auth-submit" bindtap="onLogin">{{loading ? '登录中...' : '登录进入健康中心'}}</view>
+
+    <view class="auth-actions">
+      <text class="auth-helper">首次使用？</text>
+      <text class="auth-link" bindtap="goRegister">立即注册</text>
+    </view>
+  </view>
+
+  <view class="auth-footer">
+    <text>安心查看个人健康记录与家庭协同服务</text>
+  </view>
+</view>

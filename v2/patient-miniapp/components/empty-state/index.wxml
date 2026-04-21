@@ -1,0 +1,5 @@
+<view class="empty">
+  <view class="dot"></view>
+  <text class="title">{{title}}</text>
+  <text class="desc">{{desc}}</text>
+</view>

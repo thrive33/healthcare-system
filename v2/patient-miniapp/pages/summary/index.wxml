@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="card">
+    <section-header title="你最想解决的问题" subtitle="先写一句话，系统帮你整理就诊重点"></section-header>
+    <textarea class="input textarea" placeholder="例如：最近血糖忽高忽低，担心当前用药是否需要调整" value="{{chiefComplaint}}" bindinput="onInput"></textarea>
+    <view class="preset-wrap">
+      <block wx:for="{{presets}}" wx:key="*this">
+        <view class="preset" data-text="{{item}}" bindtap="pickPreset">{{item}}</view>
+      </block>
+    </view>
+    <view class="actions">
+      <view class="btn-primary action-btn" bindtap="onGenerate">{{loading ? '生成中...' : '生成就诊摘要'}}</view>
+      <view class="btn-secondary action-btn" bindtap="onClear">清空</view>
+    </view>
+  </view>
+
+  <view class="page-gap"></view>
+  <view class="card" wx:if="{{summary}}">
+    <section-header title="摘要结果" subtitle="门诊前直接给医生看，沟通更高效"></section-header>
+    <text class="summary-text">{{summary}}</text>
+    <view class="btn-secondary copy-btn" bindtap="onCopySummary">复制摘要</view>
+  </view>
+
+  <view wx:if="{{!summary}}">
+    <empty-state title="还没有摘要" desc="填写本次问题后，点击“生成就诊摘要”"></empty-state>
+  </view>
+</view>

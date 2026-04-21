@@ -1,0 +1,61 @@
+<view class="container page-shell auth-page">
+  <view class="auth-welcome">
+    <text class="welcome-kicker">首次使用</text>
+    <text class="welcome-title">先完成注册，再安心开始管理健康</text>
+    <text class="welcome-desc">注册后可同步个人健康档案、随访提醒与授权状态，方便后续使用。</text>
+  </view>
+
+  <view class="card card-hero auth-panel">
+    <view class="brand-block">
+      <view class="brand-mark">❤</view>
+      <view>
+        <text class="brand-name">创建患者账户</text>
+        <text class="brand-desc">注册后可连接 Web 端医疗档案与家庭协同服务</text>
+      </view>
+    </view>
+
+    <view class="section-divider"></view>
+
+    <view class="form-head">
+      <text class="section-title">填写基本信息</text>
+      <text class="muted">信息用于建立您的健康档案</text>
+    </view>
+
+    <view class="field auth-field">
+      <text class="field-label">患者ID</text>
+      <view class="input-shell">
+        <text class="input-icon">🪪</text>
+        <input class="input auth-input" data-key="patientId" bindinput="onInput" placeholder="例如 P008" />
+      </view>
+    </view>
+
+    <view class="field auth-field">
+      <text class="field-label">姓名</text>
+      <view class="input-shell">
+        <text class="input-icon">👤</text>
+        <input class="input auth-input" data-key="name" bindinput="onInput" placeholder="请输入真实姓名" />
+      </view>
+    </view>
+
+    <view class="field auth-field">
+      <text class="field-label">密码</text>
+      <view class="input-shell">
+        <text class="input-icon">🔒</text>
+        <input class="input auth-input" password data-key="password" bindinput="onInput" placeholder="至少6位" />
+      </view>
+    </view>
+
+    <view class="login-tip">注册后可继续查看档案、随访提醒与授权状态，数据仅用于健康服务管理。</view>
+
+    <view class="btn-primary auth-submit" bindtap="onRegister">{{loading ? '提交中...' : '完成注册'}}</view>
+
+    <view class="auth-actions">
+      <text class="auth-helper">已经有账号？</text>
+      <text class="auth-link" bindtap="onGoLogin">返回登录</text>
+    </view>
+  </view>
+
+  <view class="auth-footer">
+    <text>注册后即可开启个人健康记录与家庭协同服务</text>
+  </view>
+</view>

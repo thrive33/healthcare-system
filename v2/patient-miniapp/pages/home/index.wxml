@@ -1,0 +1,129 @@
+<view class="container home-page page-shell">
+  <view class="card card-hero hero">
+    <view class="hero-top">
+      <view>
+        <text class="hero-title">{{user.name || '患者用户'}}，早安</text>
+        <text class="hero-subtitle">今天继续完成档案、随访、授权的健康闭环</text>
+      </view>
+      <view class="hero-badge {{healthState === '稳定' ? 'pill-calm' : 'pill-warn'}}">{{healthState}}</view>
+    </view>
+
+    <view class="hero-brief">
+      <text class="brief-label">近期提醒</text>
+      <text class="brief-text">{{reminderText}}</text>
+    </view>
+
+    <view class="hero-progress">
+      <view class="row-between">
+        <text class="progress-title">今日任务进度</text>
+        <text class="muted-strong">{{taskProgress}} / {{taskTotal}}</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{(taskProgress / taskTotal) * 100}}%;"></view>
+      </view>
+    </view>
+
+    <view class="hero-actions">
+      <view class="btn-primary hero-btn" bindtap="goFollowup">开始随访</view>
+      <view class="btn-secondary hero-btn" bindtap="goSummary">就诊摘要</view>
+    </view>
+  </view>
+
+  <view class="section-block grid-3 metrics-grid">
+    <block wx:for="{{highlightCards}}" wx:key="title">
+      <view class="card metric-card card-soft card-mini">
+        <view class="metric-head">
+          <text class="metric-title">{{item.title}}</text>
+          <text class="pill {{item.tone === 'warn' ? 'pill-warn' : (item.tone === 'calm' ? 'pill-calm' : 'pill-primary')}}">{{item.value}}</text>
+        </view>
+        <text class="metric-desc">{{item.desc}}</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="section-block card card-soft">
+    <view class="row-between">
+      <text class="section-title">核心功能入口</text>
+      <text class="muted">一键直达常用任务</text>
+    </view>
+    <view class="entry-grid spacious-grid">
+      <view class="entry-item entry-item-primary" bindtap="goRecords">
+        <text class="entry-title">档案检索</text>
+        <text class="entry-desc">最近检查、门诊、处方统一查看</text>
+      </view>
+      <view class="entry-item entry-item-calm" bindtap="goFollowup">
+        <text class="entry-title">风险随访</text>
+        <text class="entry-desc">联邦风险评估与个性化问卷</text>
+      </view>
+      <view class="entry-item entry-item-warm" bindtap="goSummary">
+        <text class="entry-title">就诊摘要</text>
+        <text class="entry-desc">门诊前快速整理要点</text>
+      </view>
+      <view class="entry-item entry-item-neutral" bindtap="goPrivacy">
+        <text class="entry-title">数据授权</text>
+        <text class="entry-desc">查看授权状态与审计日志</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-block grid-2">
+    <view class="card card-soft summary-panel">
+      <view class="row-between">
+        <text class="section-title">健康摘要</text>
+        <text class="pill pill-primary">Web 同步</text>
+      </view>
+      <view class="summary-stack">
+        <view class="summary-item" wx:for="{{summaryCards}}" wx:key="title">
+          <text class="summary-title">{{item.title}}</text>
+          <text class="summary-value">{{item.value}}</text>
+          <text class="summary-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card card-soft reminder-panel" bindtap="onTapReminder">
+      <view class="row-between">
+        <text class="section-title">异常提醒</text>
+        <text class="pill pill-warn">关注</text>
+      </view>
+      <view class="reminder-list">
+        <view class="reminder-item" wx:for="{{recentTips}}" wx:key="*this">
+          <view class="reminder-dot"></view>
+          <text class="reminder-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-block grid-2 lower-grid">
+    <view class="card card-soft">
+      <view class="row-between">
+        <text class="section-title">家庭成员概览</text>
+        <text class="muted">协同管理</text>
+      </view>
+      <view class="family-list">
+        <view class="family-item" wx:for="{{familyMembers}}" wx:key="name">
+          <view>
+            <text class="family-name">{{item.name}}</text>
+            <text class="family-tag">{{item.tag}}</text>
+          </view>
+          <text class="pill pill-calm">{{item.status}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card card-soft">
+      <view class="row-between">
+        <text class="section-title">快速就诊准备</text>
+        <text class="muted">到院前整理</text>
+      </view>
+      <view class="prep-list">
+        <view class="prep-item">1. 回顾最近 3 天血压、血糖记录</view>
+        <view class="prep-item">2. 打开就诊摘要，核对当前主诉</view>
+        <view class="prep-item">3. 查看授权状态，准备给医生同步</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-tip">正在同步健康数据...</view>
+</view>

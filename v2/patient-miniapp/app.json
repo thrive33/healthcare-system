@@ -1,0 +1,51 @@
+{
+  "pages": [
+    "pages/auth/login/index",
+    "pages/auth/register/index",
+    "pages/home/index",
+    "pages/records/index",
+    "pages/followup/index",
+    "pages/summary/index",
+    "pages/profile/index",
+    "pages/privacy/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "健康档案助手",
+    "navigationBarBackgroundColor": "#F8FAFF",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F3F6FB",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#6B778C",
+    "selectedColor": "#2F6BFF",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "健康"
+      },
+      {
+        "pagePath": "pages/records/index",
+        "text": "档案"
+      },
+      {
+        "pagePath": "pages/followup/index",
+        "text": "随访"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "usingComponents": {
+    "health-card": "/components/health-card/index",
+    "status-tag": "/components/status-tag/index",
+    "empty-state": "/components/empty-state/index",
+    "section-header": "/components/section-header/index"
+  }
+}

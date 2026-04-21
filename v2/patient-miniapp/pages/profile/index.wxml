@@ -1,0 +1,67 @@
+<view class="page page-shell">
+	<view class="card card-hero profile-hero">
+		<view class="profile-head">
+			<view class="avatar">{{(user && user.name && user.name.slice(0,1)) || 'U'}}</view>
+			<view class="profile-meta">
+				<text class="user-name">{{(user && user.name) || '未登录用户'}}</text>
+				<text class="user-role">患者端 · 全流程健康中心</text>
+			</view>
+			<view class="pill pill-calm">{{authStatus}}</view>
+		</view>
+
+		<view class="tag-row">
+			<text class="pill pill-primary" wx:if="{{user && user.age}}">{{user.age}} 岁</text>
+			<text class="pill pill-calm" wx:for="{{(user && user.chronicTags) || []}}" wx:key="*this">{{item}}</text>
+		</view>
+
+		<view class="status-banner">
+			<text class="status-label">今日状态</text>
+			<text class="status-text">{{statusText}}</text>
+		</view>
+	</view>
+
+	<view class="section-block grid-3 profile-quick-grid">
+		<view class="quick-card quick-card-primary" bindtap="goHome">
+			<text class="quick-title">健康总览</text>
+			<text class="quick-desc">查看今日健康与提醒</text>
+		</view>
+		<view class="quick-card quick-card-calm" bindtap="goFollowup">
+			<text class="quick-title">随访中心</text>
+			<text class="quick-desc">联邦风险与问卷</text>
+		</view>
+		<view class="quick-card quick-card-warm" bindtap="goRecords">
+			<text class="quick-title">我的档案</text>
+			<text class="quick-desc">历史记录与检查</text>
+		</view>
+	</view>
+
+	<view class="section-block card card-soft">
+		<view class="row-between">
+			<text class="section-title">个人中心</text>
+			<text class="muted">快速入口</text>
+		</view>
+		<view class="menu-list">
+			<view class="menu-item" wx:for="{{menus}}" wx:key="title" data-action="{{item.action}}" bindtap="onMenuTap">
+				<view>
+					<text class="menu-title">{{item.title}}</text>
+					<text class="menu-desc">{{item.desc}}</text>
+				</view>
+				<text class="menu-arrow">›</text>
+			</view>
+		</view>
+	</view>
+
+	<view class="section-block card card-soft support-card">
+		<view class="row-between">
+			<text class="section-title">家庭协同与支持</text>
+			<text class="pill pill-primary">温度关怀</text>
+		</view>
+		<view class="support-list">
+			<view class="support-item">家庭成员可同步查看重要提醒</view>
+			<view class="support-item">就诊前一键生成摘要，减少沟通成本</view>
+			<view class="support-item">授权状态可在隐私页随时管理</view>
+		</view>
+	</view>
+
+	<button class="btn-danger logout-btn" bindtap="onLogout">退出登录</button>
+</view>

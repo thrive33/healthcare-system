@@ -1,0 +1,34 @@
+page {
+  --bg-page: #f4f7fb;
+  --bg: #f4f7fb;
+  --bg-soft: #f8faff;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f7f9fd;
+  --surface-strong: #ffffff;
+  --text-900: #13233f;
+  --text-800: #1b2640;
+  --text-500: #66728a;
+  --text-400: #8a97aa;
+  --text: #1b2640;
+  --text-secondary: #66728a;
+  --line: #e5ebf5;
+  --primary: #2f6bff;
+  --primary-strong: #2255d4;
+  --primary-soft: rgba(47, 107, 255, 0.14);
+  --brand-500: #2f6bff;
+  --brand-600: #275de0;
+  --brand-700: #2255d4;
+  --calm: #22b8cf;
+  --warn: #f59f00;
+  --danger: #fa5252;
+  --success: #2f9e44;
+  --radius-xl: 30rpx;
+  --radius-lg: 24rpx;
+  --radius-md: 18rpx;
+  --radius-sm: 12rpx;
+  --shadow-soft: 0 8rpx 24rpx rgba(25, 44, 82, 0.08);
+  --shadow-glow: 0 10rpx 30rpx rgba(44, 76, 142, 0.1);
+  --shadow-strong: 0 16rpx 40rpx rgba(25, 44, 82, 0.12);
+  background: linear-gradient(180deg, #f8faff 0%, #f3f6fb 100%);
+}

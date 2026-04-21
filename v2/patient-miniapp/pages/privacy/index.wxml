@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="card">
+    <section-header title="授权状态" subtitle="你可以随时开启或关闭，不影响基础功能"></section-header>
+    <view class="row-between">
+      <status-tag status="{{granted ? 'done' : 'todo'}}"></status-tag>
+      <view class="btn-secondary toggle" bindtap="toggleGrant">{{loading ? '处理中...' : (granted ? '关闭授权' : '开启授权')}}</view>
+    </view>
+    <view class="wellness-strip" style="margin-top: 16rpx;">
+      <text class="muted">说明：用于模型优化时，仅上传匿名训练参数，不上传原始病历文本。</text>
+    </view>
+  </view>
+
+  <view class="page-gap"></view>
+  <view class="card">
+    <section-header title="最近审计记录" subtitle="每次使用都可追踪"></section-header>
+    <text wx:if="{{loading}}" class="muted">正在同步审计日志...</text>
+    <block wx:if="{{logs.length}}">
+      <block wx:for="{{logs}}" wx:key="id">
+        <view class="log-item">
+          <view class="row-between">
+            <text class="log-title">{{item.event}}</text>
+            <text class="muted">{{item.time}}</text>
+          </view>
+          <text class="log-detail">{{item.detail}}</text>
+        </view>
+      </block>
+    </block>
+    <block wx:else>
+      <empty-state title="暂无审计记录" desc="开启授权后会记录每次数据使用"></empty-state>
+    </block>
+  </view>
+</view>

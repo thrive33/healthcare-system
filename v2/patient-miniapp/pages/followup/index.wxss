@@ -1,0 +1,141 @@
+.followup-hero {
+  padding: 28rpx;
+}
+
+.followup-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: var(--text-900);
+}
+
+.followup-subtitle {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.followup-note {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 25rpx;
+  color: var(--text-900);
+  line-height: 1.55;
+}
+
+.field-grid {
+  margin-top: 16rpx;
+  display: grid;
+  gap: 14rpx;
+}
+
+.field {
+  padding: 16rpx;
+  border-radius: 22rpx;
+  border: 1rpx solid rgba(47, 107, 255, 0.1);
+  background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 10rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.input-soft {
+  background: rgba(247, 249, 253, 0.96);
+  border-color: rgba(47, 107, 255, 0.12);
+}
+
+.action-row {
+  margin-top: 16rpx;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 12rpx;
+}
+
+.action-btn {
+  height: 82rpx;
+}
+
+.risk-hero {
+  margin-top: 16rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 18rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(
+    145deg,
+    rgba(47, 107, 255, 0.08),
+    rgba(34, 184, 207, 0.06)
+  );
+  border: 1rpx solid rgba(47, 107, 255, 0.12);
+}
+
+.risk-score {
+  min-width: 112rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 22rpx;
+  background: #ffffff;
+  box-shadow: 0 8rpx 18rpx rgba(25, 44, 82, 0.08);
+  font-size: 42rpx;
+  font-weight: 700;
+  color: var(--primary-strong);
+  text-align: center;
+}
+
+.risk-copy {
+  flex: 1;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14rpx;
+}
+
+.result-label {
+  color: var(--text-secondary);
+  font-size: 24rpx;
+}
+
+.result-value {
+  color: var(--text-900);
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.result-desc {
+  margin-top: 14rpx;
+  color: var(--text-900);
+  font-size: 25rpx;
+  line-height: 1.7;
+  display: block;
+}
+
+.questionnaire {
+  margin-top: 16rpx;
+  padding: 18rpx;
+  border-radius: 16rpx;
+  background: var(--surface-soft);
+  border: 1rpx solid var(--line);
+  font-size: 24rpx;
+  color: var(--text-900);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.questionnaire-light {
+  background: linear-gradient(
+    150deg,
+    rgba(47, 107, 255, 0.05),
+    rgba(255, 255, 255, 0.98)
+  );
+  border-color: rgba(47, 107, 255, 0.1);
+}
+
+.questionnaire-btn {
+  margin-top: 16rpx;
+}

@@ -1,0 +1,49 @@
+<view class="container page-shell">
+  <view class="card card-hero archive-hero">
+    <view class="row-between">
+      <view>
+        <text class="archive-title">健康档案中心</text>
+        <text class="archive-subtitle">检验、门诊、处方与影像统一归档检索</text>
+      </view>
+      <view class="pill pill-primary">{{displayRecords.length}} 条</view>
+    </view>
+
+    <view class="search-panel">
+      <view class="search-input-wrap">
+        <text class="search-icon">⌕</text>
+        <input class="search-input" placeholder="搜索血糖、血压、检查名称" value="{{query}}" bindinput="onInput" bindconfirm="onSearch" />
+      </view>
+      <view class="btn-primary search-btn" bindtap="onSearch">{{searching ? '检索中...' : '检索'}}</view>
+    </view>
+
+    <view class="filter-row">
+      <view wx:for="{{filters}}" wx:key="*this" class="filter-chip {{filter === item ? 'filter-chip-active' : ''}}" data-filter="{{item}}" bindtap="onFilterTap">{{item}}</view>
+    </view>
+
+    <text wx:if="{{fallback}}" class="archive-tip">当前为回退检索模式，结果可能更简略</text>
+  </view>
+
+  <view class="section-block card card-soft archive-list-card">
+    <view class="row-between">
+      <text class="section-title">档案列表</text>
+      <text class="muted">{{filter}}</text>
+    </view>
+    <block wx:if="{{hasDisplayRecords}}">
+      <view class="archive-list">
+        <view class="archive-item" wx:for="{{displayRecords}}" wx:key="id">
+          <view class="archive-head">
+            <view>
+              <text class="archive-item-title">{{item.type}}</text>
+              <text class="archive-item-date">{{item.date}}</text>
+            </view>
+            <text class="pill pill-calm">档案</text>
+          </view>
+          <text class="archive-item-text">{{item.text}}</text>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <empty-state title="暂无档案结果" desc="试试输入“血糖 / 处方 / 影像”等关键词"></empty-state>
+    </block>
+  </view>
+</view>

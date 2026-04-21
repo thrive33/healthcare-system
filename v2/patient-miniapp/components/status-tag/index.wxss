@@ -1,0 +1,29 @@
+.tag {
+  border-radius: 999rpx;
+  padding: 8rpx 18rpx;
+  font-size: 22rpx;
+  line-height: 1.4;
+  border: 1rpx solid transparent;
+}
+
+.normal,
+.done {
+  background: rgba(93, 216, 154, 0.18);
+  color: var(--success);
+  border-color: rgba(93, 216, 154, 0.38);
+}
+
+.warn,
+.soon {
+  background: rgba(255, 193, 127, 0.16);
+  color: var(--warn);
+  border-color: rgba(255, 193, 127, 0.38);
+}
+
+.danger,
+.risk,
+.todo {
+  background: rgba(255, 135, 150, 0.16);
+  color: var(--danger);
+  border-color: rgba(255, 135, 150, 0.38);
+}

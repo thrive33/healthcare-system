@@ -1,0 +1,41 @@
+.empty {
+  min-height: 280rpx;
+  border-radius: var(--radius-lg);
+  border: 1rpx dashed rgba(47, 107, 255, 0.2);
+  background: linear-gradient(
+    155deg,
+    rgba(47, 107, 255, 0.05),
+    rgba(34, 184, 207, 0.04)
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.dot {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(47, 107, 255, 0.9),
+    rgba(34, 184, 207, 0.3)
+  );
+  animation: pulse-glow 2.1s ease-out infinite;
+}
+
+.title {
+  color: var(--text-900);
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.desc {
+  color: var(--text-secondary);
+  font-size: 24rpx;
+  max-width: 420rpx;
+  text-align: center;
+  line-height: 1.5;
+}
